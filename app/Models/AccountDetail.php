@@ -61,4 +61,3 @@ class AccountDetail extends Model
         return $this->belongsTo(Product::class);
     }
 }
-

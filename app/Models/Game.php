@@ -50,4 +50,3 @@ class Game extends Model
         return $this->hasMany(Product::class);
     }
 }
-

@@ -42,6 +42,9 @@
                             <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('dashboard') ? 'bg-[#1b1b18] text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A]' : 'text-[#706f6c] dark:text-[#A1A09A] hover:text-[#1b1b18] dark:hover:text-white hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40' }} transition-colors">
                                 Dashboard
                             </a>
+                            <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('orders.*') ? 'bg-[#1b1b18] text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A]' : 'text-[#706f6c] dark:text-[#A1A09A] hover:text-[#1b1b18] dark:hover:text-white hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40' }} transition-colors">
+                                Pesanan
+                            </a>
                         </nav>
                     @endauth
                 </div>
@@ -97,6 +100,7 @@
                     <a href="{{ route('home') }}" class="hover:underline">Beranda</a>
                     @auth
                         <a href="{{ route('dashboard') }}" class="hover:underline">Dashboard</a>
+                        <a href="{{ route('orders.index') }}" class="hover:underline">Pesanan</a>
                     @endauth
                     <a href="https://laravel.com" target="_blank" rel="noopener" class="hover:underline">Laravel {{ app()->version() }}</a>
                 </div>

@@ -62,4 +62,3 @@ class Dispute extends Model
         return $this->hasMany(DisputeMessage::class);
     }
 }
-

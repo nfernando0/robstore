@@ -41,6 +41,9 @@
                         <a href="{{ route('dashboard') }}" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#f53003] hover:bg-[#d42a02] text-white shadow-sm transition-colors">
                             Dashboard
                         </a>
+                        <a href="{{ route('orders.index') }}" class="text-xs font-medium px-3.5 py-1.5 rounded-lg border border-[#e3e3e0] dark:border-[#3E3E3A] hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40 text-[#1b1b18] dark:text-[#EDEDEC] transition-colors">
+                            Pesanan
+                        </a>
                         <span class="text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC] hidden sm:inline">
                             {{ auth()->user()->name }}
                         </span>

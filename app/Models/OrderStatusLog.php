@@ -61,4 +61,3 @@ class OrderStatusLog extends Model
         return $this->belongsTo(User::class, 'changed_by');
     }
 }
-

@@ -1,0 +1,26 @@
+<?php
+
+use App\Livewire\Auth\Login;
+use App\Livewire\Auth\Register;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'welcome')->name('home');
+
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', Login::class)->name('login');
+    Route::get('/register', Register::class)->name('register');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::post('/logout', function (Request $request): RedirectResponse {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
+    })->name('logout');
+});

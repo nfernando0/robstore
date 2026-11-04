@@ -94,7 +94,7 @@ class Login extends Component
 
         session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('dashboard'));
     }
 
     /**

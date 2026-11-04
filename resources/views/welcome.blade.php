@@ -22,6 +22,48 @@
         @endif
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
+        @if (Route::has('login'))
+            <header class="w-full max-w-4xl flex items-center justify-between mb-8">
+                <a href="{{ route('home') }}" class="flex items-center gap-2">
+                    @if (file_exists(public_path('icons/robstore-icon.png')))
+                        <img src="{{ asset('icons/robstore-icon.png') }}" alt="RobStore Logo" class="w-8 h-8 rounded-lg object-contain">
+                    @else
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#f53003] text-white font-bold text-base shadow-sm">
+                            R
+                        </span>
+                    @endif
+                    <span class="font-bold text-lg tracking-tight text-[#1b1b18] dark:text-white">
+                        Rob<span class="text-[#f53003] dark:text-[#FF4433]">Store</span>
+                    </span>
+                </a>
+                <nav class="flex items-center gap-3">
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#f53003] hover:bg-[#d42a02] text-white shadow-sm transition-colors">
+                            Dashboard
+                        </a>
+                        <span class="text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC] hidden sm:inline">
+                            {{ auth()->user()->name }}
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#e3e3e0] dark:border-[#3E3E3A] bg-[#fdfdfc] dark:bg-[#161615] text-[#706f6c] dark:text-[#A1A09A]">
+                            {{ auth()->user()->role }}
+                        </span>
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="text-xs font-medium px-3.5 py-1.5 rounded-lg border border-[#e3e3e0] dark:border-[#3E3E3A] hover:bg-[#1b1b18] hover:text-white dark:hover:bg-[#eeeeec] dark:hover:text-[#1C1C1A] transition-colors cursor-pointer">
+                                Keluar
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="text-xs font-medium px-4 py-2 rounded-lg border border-[#e3e3e0] dark:border-[#3E3E3A] hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40 text-[#1b1b18] dark:text-[#EDEDEC] transition-colors">
+                            Masuk
+                        </a>
+                        <a href="{{ route('register') }}" class="text-xs font-medium px-4 py-2 rounded-lg bg-[#f53003] hover:bg-[#d42a02] text-white shadow-sm transition-colors">
+                            Daftar
+                        </a>
+                    @endauth
+                </nav>
+            </header>
+        @endif
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-12 lg:p-20 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-es-lg rounded-ee-lg lg:rounded-ss-lg lg:rounded-ee-none">

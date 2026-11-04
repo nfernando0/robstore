@@ -20,27 +20,52 @@
         {{-- Navigation Header --}}
         <header class="border-b border-[#e3e3e0] dark:border-[#3E3E3A] bg-white/80 dark:bg-[#161615]/80 backdrop-blur-md sticky top-0 z-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 group">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#f53003] text-white font-bold text-base shadow-sm group-hover:scale-105 transition-transform">
-                        R
-                    </span>
-                    <span class="font-bold text-lg tracking-tight text-[#1b1b18] dark:text-white">
-                        Rob<span class="text-[#f53003] dark:text-[#FF4433]">Store</span>
-                    </span>
-                </a>
+                <div class="flex items-center gap-6">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
+                        @if (file_exists(public_path('icons/robstore-icon.png')))
+                            <img src="{{ asset('icons/robstore-icon.png') }}" alt="RobStore Logo" class="w-8 h-8 rounded-lg object-contain group-hover:scale-105 transition-transform">
+                        @else
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#f53003] text-white font-bold text-base shadow-sm group-hover:scale-105 transition-transform">
+                                R
+                            </span>
+                        @endif
+                        <span class="font-bold text-lg tracking-tight text-[#1b1b18] dark:text-white">
+                            Rob<span class="text-[#f53003] dark:text-[#FF4433]">Store</span>
+                        </span>
+                    </a>
+
+                    @auth
+                        <nav class="hidden sm:flex items-center gap-1.5">
+                            <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('home') ? 'bg-[#1b1b18] text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A]' : 'text-[#706f6c] dark:text-[#A1A09A] hover:text-[#1b1b18] dark:hover:text-white hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40' }} transition-colors">
+                                Beranda
+                            </a>
+                            <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('dashboard') ? 'bg-[#1b1b18] text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A]' : 'text-[#706f6c] dark:text-[#A1A09A] hover:text-[#1b1b18] dark:hover:text-white hover:bg-[#dbdbd7]/30 dark:hover:bg-[#3E3E3A]/40' }} transition-colors">
+                                Dashboard
+                            </a>
+                        </nav>
+                    @endauth
+                </div>
 
                 <nav class="flex items-center gap-3">
                     @auth
                         <div class="flex items-center gap-3">
-                            <span class="text-sm font-medium text-[#1b1b18] dark:text-[#EDEDEC]">
-                                {{ auth()->user()->name }}
-                            </span>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#e3e3e0] dark:border-[#3E3E3A] bg-[#fdfdfc] dark:bg-[#161615] text-[#706f6c] dark:text-[#A1A09A]">
-                                {{ auth()->user()->role }}
-                            </span>
+                            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 group">
+                                <span class="w-8 h-8 rounded-full bg-[#1b1b18] text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A] text-xs font-bold inline-flex items-center justify-center shadow-sm">
+                                    {{ auth()->user()->initials() }}
+                                </span>
+                                <div class="hidden sm:block text-left">
+                                    <div class="text-xs font-semibold text-[#1b1b18] dark:text-[#EDEDEC] group-hover:text-[#f53003] dark:group-hover:text-[#FF4433] transition-colors leading-tight">
+                                        {{ auth()->user()->name }}
+                                    </div>
+                                    <div class="text-[10px] text-[#706f6c] dark:text-[#A1A09A] leading-tight">
+                                        {{ ucfirst(auth()->user()->role) }}
+                                    </div>
+                                </div>
+                            </a>
+
                             <form method="POST" action="{{ route('logout') }}" class="inline">
                                 @csrf
-                                <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[#e3e3e0] dark:border-[#3E3E3A] hover:bg-[#1b1b18] hover:text-white dark:hover:bg-[#eeeeec] dark:hover:text-[#1C1C1A] transition-colors">
+                                <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[#e3e3e0] dark:border-[#3E3E3A] hover:bg-[#1b1b18] hover:text-white dark:hover:bg-[#eeeeec] dark:hover:text-[#1C1C1A] transition-colors cursor-pointer">
                                     Keluar
                                 </button>
                             </form>
@@ -60,7 +85,7 @@
         </header>
 
         {{-- Main Content --}}
-        <main class="flex-1 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+        <main class="flex-1 flex flex-col py-8 px-4 sm:px-6 lg:px-8">
             {{ $slot }}
         </main>
 
@@ -70,6 +95,9 @@
                 <p>&copy; {{ date('Y') }} RobStore. Hak cipta dilindungi.</p>
                 <div class="flex items-center gap-4">
                     <a href="{{ route('home') }}" class="hover:underline">Beranda</a>
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="hover:underline">Dashboard</a>
+                    @endauth
                     <a href="https://laravel.com" target="_blank" rel="noopener" class="hover:underline">Laravel {{ app()->version() }}</a>
                 </div>
             </div>

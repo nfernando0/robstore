@@ -2,9 +2,13 @@
     <div class="bg-white dark:bg-[#161615] rounded-2xl p-8 sm:p-10 shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]">
         {{-- Header --}}
         <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#f53003] text-white font-bold text-xl mb-4 shadow-sm">
-                R
-            </div>
+            @if (file_exists(public_path('icons/robstore-icon.png')))
+                <img src="{{ asset('icons/robstore-icon.png') }}" alt="RobStore Logo" class="w-12 h-12 rounded-xl object-contain mx-auto mb-4 shadow-sm">
+            @else
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#f53003] text-white font-bold text-xl mb-4 shadow-sm">
+                    R
+                </div>
+            @endif
             <h1 class="text-2xl font-bold tracking-tight text-[#1b1b18] dark:text-white">
                 Buat Akun Baru
             </h1>
